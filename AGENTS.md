@@ -20,3 +20,35 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Git
+
+### コミットの運用
+
+- ユーザーが明示的に指示するまで、`git commit` も `git push` も実行しない。作業は未コミットのまま残し、ユーザーが差分を確認できるようにする。
+- コミットは `/commit` で依頼される。`/commit` は push しない。
+- `main` への push は Cloudflare Workers Builds による本番デプロイになる。push は別途、明示的に依頼されたときだけ行う。
+- 履歴の書き換え（`rebase`、`commit --amend`、`filter-branch`、force push）は、依頼されたときだけ行う。
+- フックを回避する `--no-verify` は使わない。
+
+### コミットメッセージ（Conventional Commits）
+
+形式: `<type>(<scope>): <説明>`（scope は省略可）
+
+- 説明は日本語で、末尾に句点を付けない。
+- 型は次のとおり。
+  - `post`: ブログ記事の追加・更新（`src/content/blog/`）
+  - `feat`: サイトの機能追加・見た目の変更
+  - `fix`: 不具合の修正
+  - `docs`: README や AGENTS.md などの文書
+  - `style`: 動作に影響しない整形
+  - `refactor`: 動作を変えない内部の整理
+  - `perf`: パフォーマンス改善
+  - `test`: テスト
+  - `build`: ビルド、依存関係、`package.json` や `wrangler.jsonc`
+  - `ci`: CI の設定
+  - `chore`: 上記に当てはまらない雑務
+  - `revert`: 取り消し
+- 破壊的変更は型の後ろに `!` を付け、フッターに `BREAKING CHANGE:` を書く。
+- コミットは `commitlint`（husky の `commit-msg` フック）で検査される。
+- 過去のコミットは書き換えない。この規約は今後のコミットから適用する。
