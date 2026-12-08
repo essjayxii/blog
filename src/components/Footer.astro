@@ -1,9 +1,12 @@
 ---
-const today = new Date();
+const startYear = 2026;
+const currentYear = new Date().getFullYear();
+// 開始年のうちは「2026」、翌年以降は「2026-2027」のように表示する
+const copyrightYears = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Your name here. All rights reserved.
+	&copy; {copyrightYears} essjay
 	<div class="social-links">
 		<a href="https://m.webtoo.ls/@astro" target="_blank">
 			<span class="sr-only">Follow Astro on Mastodon</span>
