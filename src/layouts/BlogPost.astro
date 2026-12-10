@@ -7,7 +7,9 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_LANG } from '../consts';
 
-type Props = CollectionEntry<'blog'>['data'];
+// About のような固定ページでは日付を省略できる
+type Post = CollectionEntry<'blog'>['data'];
+type Props = Omit<Post, 'pubDate'> & { pubDate?: Post['pubDate'] };
 
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
@@ -65,14 +67,16 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				</div>
 				<div class="prose">
 					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									最終更新日: <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
+						{pubDate && (
+							<div class="date">
+								<FormattedDate date={pubDate} />
+								{updatedDate && (
+									<div class="last-updated-on">
+										最終更新日: <FormattedDate date={updatedDate} />
+									</div>
+								)}
+							</div>
+						)}
 						<h1>{title}</h1>
 						<hr />
 					</div>
