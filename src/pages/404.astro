@@ -1,0 +1,32 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_LANG, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang={SITE_LANG}>
+	<head>
+		<BaseHead
+			title={`ページが見つかりません | ${SITE_TITLE}`}
+			description="お探しのページは見つかりませんでした。"
+		/>
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>ページが見つかりません</h1>
+			<p>
+				お探しのページは、移動や削除をされたか、URL が間違っている可能性があります。
+			</p>
+			<p>
+				<a href="/">トップページへ戻る</a>
+				・
+				<a href="/blog/">記事一覧を見る</a>
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
