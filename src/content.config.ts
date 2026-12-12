@@ -14,6 +14,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			// true にすると本番では公開されない（astro dev では表示される）
+			draft: z.boolean().default(false),
 		}),
 });
 
