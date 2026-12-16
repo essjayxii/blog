@@ -107,6 +107,7 @@ const posts = (await getPublishedPosts()).sort(
 						</li>
 					))}
 				</ul>
+				{posts.length === 0 && <p>まだ記事はありません。</p>}
 			</section>
 		</main>
 		<Footer />
