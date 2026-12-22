@@ -21,6 +21,15 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
+## 記事
+
+- 記事は `src/content/blog/` に Markdown か MDX で置く。ファイル名が URL になるので、英小文字とハイフンで付ける。
+- frontmatter は `title`、`description`、`pubDate` が必須。`updatedDate`、`heroImage`、`draft` は任意（定義は `src/content.config.ts`）。
+- 新しい記事は `draft: true` を付けて下書きとして作る。ユーザーが公開を指示したら、この行を削除する。
+- 下書きは本番では記事ページ、一覧、RSS、サイトマップのどれにも出ない。`astro dev` では表示され、一覧に「【下書き】」が付く。
+- 記事の一覧を扱うコードは、`getCollection('blog')` を直接呼ばず、`src/utils/posts.ts` の `getPublishedPosts()` を使う（直接呼ぶと下書きが公開される）。
+- 下書きでもファイルは公開リポジトリに push されると誰でも読める。公開したくない内容は書かない。
+
 ## Git
 
 ### コミットの運用
