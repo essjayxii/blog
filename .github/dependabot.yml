@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # pnpm の依存関係も package-ecosystem は npm を指定する
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: Asia/Tokyo
+    # 公開直後の版は避け、7日経った版を対象にする
+    cooldown:
+      default-days: 7
+    # Conventional Commits の型を build にする（例: build(deps): ...）
+    commit-message:
+      prefix: build
+      include: scope
+    # パッチとマイナーの更新は1つのプルリクエストにまとめる
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
