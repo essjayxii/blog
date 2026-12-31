@@ -2,6 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "blog",
   "compatibility_date": "2026-12-03",
+  // main 以外のブランチのプレビュー公開（wrangler preview）に必要。中身は空でよい
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
