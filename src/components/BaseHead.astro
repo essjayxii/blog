@@ -16,6 +16,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // image を渡したページだけ、共有時のサムネイルを出す（既定の画像はなし）
 const { title, description, image } = Astro.props;
+// タブには「ページ名 | サイト名」を表示する（トップはサイト名だけ）
+const documentTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 ---
 
 <!-- Global Metadata -->
@@ -38,7 +40,7 @@ const { title, description, image } = Astro.props;
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Primary Meta Tags -->
-<title>{title}</title>
+<title>{documentTitle}</title>
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->

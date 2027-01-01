@@ -2,14 +2,14 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_LANG, SITE_TITLE } from '../consts';
+import { SITE_LANG } from '../consts';
 ---
 
 <!doctype html>
 <html lang={SITE_LANG}>
 	<head>
 		<BaseHead
-			title={`ページが見つかりません | ${SITE_TITLE}`}
+			title="ページが見つかりません"
 			description="お探しのページは見つかりませんでした。"
 		/>
 		<meta name="robots" content="noindex" />
